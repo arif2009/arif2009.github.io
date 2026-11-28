@@ -223,14 +223,15 @@ footer .ar {
   color: var(--accent);
   direction: rtl;
 }
-footer .translit { color: var(--text); font-weight: 500; }
-footer .meaning { font-style: normal; }
+footer .meaning { margin: 2px auto 0; max-width: 540px; }
 
-footer .source {
-  margin: 6px 0 0;
+footer a.source {
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: .92em;
 }
+footer a.source::before { content: "— "; }
 
-footer .source a,
 footer .corrections a {
   color: var(--accent);
   font-weight: 600;
@@ -238,14 +239,12 @@ footer .corrections a {
   text-underline-offset: .2em;
 }
 
-footer .source a { margin-inline-start: .35em; }
-
 footer .corrections {
   max-width: 540px;
   margin: 20px auto 0;
   padding-top: 14px;
   border-top: 1px solid var(--border);
-  font-size: 1rem;
+  font-size: 14px;
 }
 
 footer .corrections p { margin: 0 0 4px; }
