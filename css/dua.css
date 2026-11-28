@@ -7,6 +7,8 @@
   --accent: #1e8a4c;
   --accent-soft: #e6f4ec;
   --gold: #b8892b;
+  --gold-soft: #f8f1e2;
+  --gold-text: #8a6418;
   --shadow: 0 1px 2px rgba(20, 40, 30, .06), 0 8px 24px rgba(20, 40, 30, .06);
 }
 
@@ -20,6 +22,8 @@
     --accent: #4cc47f;
     --accent-soft: #1b3326;
     --gold: #d9b15c;
+    --gold-soft: #2a2416;
+    --gold-text: #d9b15c;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
   }
 }
@@ -271,12 +275,13 @@ footer .corrections a { overflow-wrap: anywhere; }
 .intro .ayah {
   margin: 0 0 12px;
   padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--gold-soft);
+  border: 0;
   border-radius: 14px;
 }
 .intro .ayah .arabic { font-size: 24px; color: var(--accent); }
-.intro .ayah figcaption { color: var(--muted); font-size: 15.5px; }
+.intro .ayah figcaption { color: var(--text); font-size: 15.5px; }
+.intro .ayah a.source { color: var(--gold-text); }
 .intro .hadith-list {
   list-style: none;
   margin: 0;
@@ -324,16 +329,19 @@ a.source::before { content: "— "; }
 }
 .zikr-head .num {
   flex: none;
-  display: inline-grid;
-  place-items: center;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 3px 7px 0; /* Bangla digits sit high; nudge them to optical centre */
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(30, 138, 76, .25);
 }
 .zikr-head h3 {
   flex: 1 1 auto;
@@ -452,4 +460,101 @@ a.source::before { content: "— "; }
   .zikr .arabic { font-size: 26px; }
   .zikr-head h3 { font-size: 17.5px; }
   .intro .ayah .arabic { font-size: 22px; }
+}
+
+/* "পড়ুন" badge with a bold arrow (drawn, so it doesn't depend on the font) */
+.badge.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.badge.go::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .15s ease;
+}
+a.card:not(.disabled):hover .badge.go::after { transform: translateX(3px); }
+
+/* Card with two forms of a zikr */
+.zikr .variant {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.zikr .variant .arabic { margin: 8px 0; padding: 4px 0; border: 0; }
+.zikr .variant .fazilat { margin-bottom: 6px; }
+.variant-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.zikr > .note { margin-top: 10px; }
+.foot-hint { flex: 1 1 auto; font-size: 13.5px; color: var(--muted); }
+.variant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  font-size: 14.5px;
+}
+.variant-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding-top: 2px; /* Bangla digits sit high */
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Importance section: one card for Quran, one for hadith */
+.evidence {
+  margin: 0 0 14px;
+  padding: 14px 16px 4px;
+  border-radius: 16px;
+}
+.evidence.quran  { background: var(--gold-soft); }
+.evidence.hadith { background: var(--accent-soft); }
+.evidence-label {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--surface);
+}
+.evidence.quran .evidence-label  { background: var(--gold-text); }
+.evidence.hadith .evidence-label { background: var(--accent); }
+
+/* Items inside the grouped cards: no own background, divided by a line */
+.evidence .ayah,
+.evidence .hadith-list li {
+  margin: 0;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.evidence .ayah + .ayah,
+.evidence .hadith-list li + li { border-top: 1px dashed rgba(0, 0, 0, .12); }
+@media (prefers-color-scheme: dark) {
+  .evidence .ayah + .ayah,
+  .evidence .hadith-list li + li { border-top-color: rgba(255, 255, 255, .12); }
 }
