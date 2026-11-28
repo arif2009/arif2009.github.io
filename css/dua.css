@@ -300,7 +300,7 @@ a.source {
   color: var(--accent);
   font-size: .92em;
 }
-a.source::before { content: "— "; }
+a.source::before { content: " · "; }
 
 .ref {
   display: inline-block;
@@ -308,7 +308,44 @@ a.source::before { content: "— "; }
   font-size: 14px;
   font-weight: 500;
 }
+.ref a,
+.inline-ref,
+.zikr .note a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.ref a:hover,
+.inline-ref:hover,
+.zikr .note a:hover { color: var(--text); }
 .hadith-list .ref { display: block; margin-top: 4px; }
+
+/* Quick links */
+.zikr-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.zikr-jump span { margin-right: 3px; font-weight: 600; }
+.zikr-jump a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+.zikr-jump a:hover { border-color: var(--accent); }
 
 /* Zikr cards */
 .zikr-list { display: flex; flex-direction: column; gap: 14px; }
@@ -351,7 +388,7 @@ a.source::before { content: "— "; }
   line-height: 1.35;
 }
 .zikr-head .count {
-  font-size: 13px;
+  font-size: 14px;
   padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -373,7 +410,7 @@ a.source::before { content: "— "; }
   display: inline-block;
   min-width: 4.2em;
   margin-right: 6px;
-  color: var(--gold);
+  color: var(--gold-text);
   font-weight: 600;
   font-size: 14px;
 }
@@ -386,6 +423,14 @@ a.source::before { content: "— "; }
   padding: 6px 10px;
   border-radius: 8px;
   background: var(--bg);
+}
+.zikr .grading-note {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--gold-text);
+  background: var(--gold-soft);
+  color: var(--text);
+  font-size: 14px;
 }
 
 .zikr-foot {
@@ -402,7 +447,7 @@ a.source::before { content: "— "; }
 /* Tap counter */
 .counter {
   flex: none;
-  min-width: 64px;
+  min-width: 88px;
   height: 44px;
   padding: 0 16px;
   border: 1.5px solid var(--accent);
@@ -410,7 +455,7 @@ a.source::before { content: "— "; }
   background: var(--accent-soft);
   color: var(--accent);
   font: inherit;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
