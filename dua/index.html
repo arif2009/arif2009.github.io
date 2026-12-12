@@ -37,7 +37,7 @@
     <header class="hero">
       <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <h1>দোয়া ও জিকির</h1>
-      <p>কুরআন ও সহিহ হাদিস থেকে দৈনন্দিন আমলের সংকলন — আরবি, বাংলা উচ্চারণ, অর্থ ও দলিলসহ।</p>
+      <p>কুরআন ও হাদিস থেকে দৈনন্দিন আমলের সংকলন — আরবি, বাংলা উচ্চারণ, অর্থ ও দলিলসহ।</p>
 
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -49,21 +49,16 @@
 
     <!--
       নতুন পাতা যোগ করতে: href দিন, "disabled" ক্লাস সরান, আর badge-এর "soon" ক্লাসের বদলে "go" দিয়ে লেখা দিন "পড়ুন"।
+      নিয়ম: প্রতিটি দোয়া/জিকির শুধু একটি বিভাগে থাকবে — যে বিভাগ বেশি নির্দিষ্ট (সময় বা পরিস্থিতি), সেখানে।
+      অন্য পাতায় দরকার হলে পুনরাবৃত্তি না করে লিংক দিন।
     -->
     <main class="grid" id="list">
 
       <a class="card" href="zikir.html">
         <div class="ar" lang="ar" dir="rtl">ذِكْر</div>
         <h2>জিকির</h2>
-        <p>সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার, লা ইলাহা ইল্লাল্লাহ ও অন্যান্য ফজিলতপূর্ণ জিকির।</p>
+        <p>যেকোনো সময় পড়ার ফজিলতপূর্ণ জিকির — লা ইলাহা ইল্লাল্লাহ, সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার ও আরও।</p>
         <div class="meta"><span class="badge go">পড়ুন</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="masnun-dua.html">
-        <div class="ar" lang="ar" dir="rtl">أَدْعِيَةٌ مَسْنُونَة</div>
-        <h2>মাসনুন দোয়া</h2>
-        <p>ঘুমানো, খাওয়া, শৌচাগার ব্যবহার এবং ঘর ও মসজিদে প্রবেশ ও বের হওয়ার সুন্নত দোয়া।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
       </a>
 
       <a class="card disabled" href="#" data-href="sokal-sondha.html">
@@ -81,23 +76,30 @@
       </a>
 
       <a class="card disabled" href="#" data-href="ghum.html">
-        <div class="ar" lang="ar" dir="rtl">أَذْكَارُ النَّوْم</div>
-        <h2>ঘুমের আগের আমল</h2>
-        <p>আয়াতুল কুরসি, সূরা আল-ইখলাস, আল-ফালাক ও আন-নাস, তাসবিহে ফাতেমি এবং ঘুমানোর দোয়া।</p>
+        <div class="ar" lang="ar" dir="rtl">أَذْكَارُ النَّوْمِ وَالِاسْتِيقَاظ</div>
+        <h2>ঘুমের আগে ও পরে</h2>
+        <p>ঘুমানোর আগে আয়াতুল কুরসি, সূরা আল-ইখলাস, আল-ফালাক ও আন-নাস, তাসবিহে ফাতেমি ও ঘুমানোর দোয়া। ঘুম থেকে ওঠার দোয়াও এই বিভাগে থাকবে।</p>
         <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
       </a>
 
-      <a class="card disabled" href="#" data-href="quran-dua.html">
-        <div class="ar" lang="ar" dir="rtl">رَبَّنَا</div>
-        <h2>কুরআনের দোয়া</h2>
-        <p>কুরআনে বর্ণিত নবী-রাসুলদের দোয়া ও “রব্বানা” দিয়ে শুরু হওয়া দোয়াগুলো।</p>
+      <a class="card disabled" href="#" data-href="doinondin-dua.html">
+        <div class="ar" lang="ar" dir="rtl">أَدْعِيَةٌ يَوْمِيَّة</div>
+        <h2>দৈনন্দিন দোয়া</h2>
+        <p>খাওয়া, শৌচাগার ব্যবহার, ঘর ও মসজিদে প্রবেশ-বের হওয়া, সফর এবং পোশাক পরার সুন্নত দোয়া।</p>
         <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
       </a>
 
       <a class="card disabled" href="#" data-href="istighfar.html">
         <div class="ar" lang="ar" dir="rtl">اِسْتِغْفَار</div>
         <h2>ইস্তিগফার ও তওবা</h2>
-        <p>সাইয়্যিদুল ইস্তিগফারসহ ক্ষমা প্রার্থনার দোয়া।</p>
+        <p>আস্তাগফিরুল্লাহ ও সাইয়্যিদুল ইস্তিগফারসহ ক্ষমা প্রার্থনা ও তওবার দোয়া।</p>
+        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
+      </a>
+
+      <a class="card disabled" href="#" data-href="durud.html">
+        <div class="ar" lang="ar" dir="rtl">الصَّلَاةُ عَلَى النَّبِيِّ ﷺ</div>
+        <h2>দরুদ শরিফ</h2>
+        <p>নবী ﷺ-এর ওপর দরুদ পাঠের জন্য সহিহ হাদিসে বর্ণিত বাক্য ও দরুদের ফজিলত।</p>
         <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
       </a>
 
@@ -108,10 +110,10 @@
         <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
       </a>
 
-      <a class="card disabled" href="#" data-href="durud.html">
-        <div class="ar" lang="ar" dir="rtl">الصَّلَاةُ عَلَى النَّبِيِّ ﷺ</div>
-        <h2>দরুদ শরিফ</h2>
-        <p>নবী ﷺ-এর ওপর দরুদ পাঠের জন্য সহিহ হাদিসে বর্ণিত বাক্য ও দরুদের ফজিলত।</p>
+      <a class="card disabled" href="#" data-href="quran-dua.html">
+        <div class="ar" lang="ar" dir="rtl">رَبَّنَا</div>
+        <h2>কুরআনের দোয়া</h2>
+        <p>“রব্বানা আতিনা”-সহ কুরআনে বর্ণিত সাধারণ দোয়া। নির্দিষ্ট পরিস্থিতির দোয়াগুলো সংশ্লিষ্ট বিভাগে থাকবে।</p>
         <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
       </a>
 
