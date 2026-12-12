@@ -603,3 +603,43 @@ a.card:not(.disabled):hover .badge.go::after { transform: translateX(3px); }
   .evidence .ayah + .ayah,
   .evidence .hadith-list li + li { border-top-color: rgba(255, 255, 255, .12); }
 }
+
+/* Daily duas page */
+.cat-jump a { padding: 0 12px; }
+.dua-group { scroll-margin-top: 8px; }
+.dua-group .section-title { margin-top: 30px; }
+.zikr > .fazilat { margin-top: 12px; }
+.zikr .variant + .variant { margin-top: 10px; }
+
+/* A dua read in steps */
+.dua-steps {
+  list-style: none;
+  margin: 12px 0 4px;
+  padding: 0;
+}
+.dua-steps li {
+  padding: 12px 0 6px;
+  border-top: 1px dashed var(--border);
+}
+.dua-steps li:last-child { border-bottom: 1px dashed var(--border); }
+.step-when {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.zikr .dua-steps .arabic {
+  margin: 6px 0;
+  padding: 0;
+  border: 0;
+  font-size: 26px;
+}
+.dua-steps .translit,
+.dua-steps .meaning { margin-bottom: 6px; }
+.dua-steps .meaning { color: var(--muted); font-size: 15.5px; }
+@media (max-width: 600px) {
+  .zikr .dua-steps .arabic { font-size: 23px; }
+}
