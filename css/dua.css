@@ -643,3 +643,76 @@ a.card:not(.disabled):hover .badge.go::after { transform: translateX(3px); }
 @media (max-width: 600px) {
   .zikr .dua-steps .arabic { font-size: 23px; }
 }
+
+/* Back to top button (added by js/dua-footer.js) */
+.zikr-jump { scroll-margin-top: 12px; }
+footer { padding-bottom: 84px; }   /* keep the footer clear of the button */
+.to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  font: 600 15px/1 "Hind Siliguri", system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { border-color: var(--accent); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.to-top svg { width: 17px; height: 17px; }
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
+}
+
+/* Home button in the top bar of section pages */
+.top .home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+.top .home-link:hover { border-color: var(--accent); }
+.home-link svg { width: 17px; height: 17px; flex: none; }
+
+/* "More topics" card at the end of section pages (added by js/dua-footer.js) */
+.more-topics {
+  max-width: 540px;
+  margin: 0 auto 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.more-topics p { margin: 0 0 10px; color: var(--text); font-size: 15.5px; }
+.more-topics a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.more-topics a:hover { box-shadow: inset 0 0 0 1px var(--accent); }
