@@ -1,4 +1,4 @@
-// Shared footer for all pages in /dua.
+// Shared footer for all pages in /amal.
 // Usage in a page:  <footer id="dua-footer"></footer>
 //                   <script src="../js/dua-footer.js"></script>
 (function () {

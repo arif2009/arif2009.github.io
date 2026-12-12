@@ -1,151 +1,15 @@
 <!DOCTYPE html>
 <html lang="bn">
-
+<!-- Old address. This section moved to /amal/. Kept so existing links keep working. -->
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="জিকির, মাসনুন দোয়া ও দৈনন্দিন আমলের সংকলন — আরবি, বাংলা উচ্চারণ, অর্থ ও দলিলসহ।" />
-  <meta name="author" content="ArifurRahman" />
-  <meta name="theme-color" content="#1e8a4c" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)" />
-  <meta name="apple-mobile-web-app-title" content="দোয়া" />
-  <title>দোয়া ও জিকির</title>
-  <link href="../images/arif.ico" rel="icon" type="image/x-ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125278571-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-    gtag("config", "UA-125278571-1");
-  </script>
-
-  <link href="../css/dua.css" rel="stylesheet" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0; url=../amal/" />
+  <link rel="canonical" href="https://arif2009.github.io/amal/" />
+  <title>নতুন ঠিকানায় যাচ্ছে…</title>
+  <script>location.replace("../amal/" + location.search + location.hash);</script>
 </head>
-
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a href="./">হোম</a>
-      <span>দোয়া ও জিকির</span>
-    </div>
-
-    <header class="hero">
-      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <h1>দোয়া ও জিকির</h1>
-      <p>কুরআন ও হাদিস থেকে দৈনন্দিন আমলের সংকলন — আরবি, বাংলা উচ্চারণ, অর্থ ও দলিলসহ।</p>
-
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-        </svg>
-        <input id="q" type="search" placeholder="বিষয় খুঁজুন…" aria-label="বিষয় খুঁজুন" />
-      </div>
-    </header>
-
-    <!--
-      নতুন পাতা যোগ করতে: href দিন, "disabled" ক্লাস সরান, আর badge-এর "soon" ক্লাসের বদলে "go" দিয়ে লেখা দিন "পড়ুন"।
-      নিয়ম: প্রতিটি দোয়া/জিকির শুধু একটি বিভাগে থাকবে — যে বিভাগ বেশি নির্দিষ্ট (সময় বা পরিস্থিতি), সেখানে।
-      অন্য পাতায় দরকার হলে পুনরাবৃত্তি না করে লিংক দিন।
-    -->
-    <main class="grid" id="list">
-
-      <a class="card" href="zikir.html">
-        <div class="ar" lang="ar" dir="rtl">ذِكْر</div>
-        <h2>জিকির</h2>
-        <p>যেকোনো সময় পড়ার ফজিলতপূর্ণ জিকির — লা ইলাহা ইল্লাল্লাহ, সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার ও আরও।</p>
-        <div class="meta"><span class="badge go">পড়ুন</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="sokal-sondha.html">
-        <div class="ar" lang="ar" dir="rtl">أَذْكَارُ الصَّبَاحِ وَالْمَسَاء</div>
-        <h2>সকাল-সন্ধ্যার আমল</h2>
-        <p>সকাল ও সন্ধ্যায় পড়ার জিকির ও দোয়া। দলিলে উল্লেখ থাকলে কতবার পড়তে হয়, তা-ও থাকবে।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="namaz.html">
-        <div class="ar" lang="ar" dir="rtl">أَذْكَارُ الصَّلَاة</div>
-        <h2>নামাজের দোয়া ও জিকির</h2>
-        <p>সানা, রুকু-সিজদার তাসবিহ, দোয়া মাসুরা এবং সালামের পরের জিকির।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="ghum.html">
-        <div class="ar" lang="ar" dir="rtl">أَذْكَارُ النَّوْمِ وَالِاسْتِيقَاظ</div>
-        <h2>ঘুমের আগে ও পরে</h2>
-        <p>ঘুমানোর আগে আয়াতুল কুরসি, সূরা আল-ইখলাস, আল-ফালাক ও আন-নাস, তাসবিহে ফাতেমি ও ঘুমানোর দোয়া। ঘুম থেকে ওঠার দোয়াও এই বিভাগে থাকবে।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-      <a class="card" href="doinondin-dua.html">
-        <div class="ar" lang="ar" dir="rtl">أَدْعِيَةٌ يَوْمِيَّة</div>
-        <h2>দৈনন্দিন দোয়া</h2>
-        <p>খাওয়া, শৌচাগার ব্যবহার, ঘর ও মসজিদে প্রবেশ-বের হওয়া, সফর এবং পোশাক পরার সুন্নত দোয়া।</p>
-        <div class="meta"><span class="badge go">পড়ুন</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="istighfar.html">
-        <div class="ar" lang="ar" dir="rtl">اِسْتِغْفَار</div>
-        <h2>ইস্তিগফার ও তওবা</h2>
-        <p>আস্তাগফিরুল্লাহ ও সাইয়্যিদুল ইস্তিগফারসহ ক্ষমা প্রার্থনা ও তওবার দোয়া।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="durud.html">
-        <div class="ar" lang="ar" dir="rtl">الصَّلَاةُ عَلَى النَّبِيِّ ﷺ</div>
-        <h2>দরুদ শরিফ</h2>
-        <p>নবী ﷺ-এর ওপর দরুদ পাঠের জন্য সহিহ হাদিসে বর্ণিত বাক্য ও দরুদের ফজিলত।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="bipod.html">
-        <div class="ar" lang="ar" dir="rtl">دُعَاءُ الْكَرْب</div>
-        <h2>বিপদ ও দুশ্চিন্তার দোয়া</h2>
-        <p>দুশ্চিন্তা, ভয়, ঋণ ও কঠিন পরিস্থিতিতে পড়ার দোয়া।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-      <a class="card disabled" href="#" data-href="quran-dua.html">
-        <div class="ar" lang="ar" dir="rtl">رَبَّنَا</div>
-        <h2>কুরআনের দোয়া</h2>
-        <p>“রব্বানা আতিনা”-সহ কুরআনে বর্ণিত সাধারণ দোয়া। নির্দিষ্ট পরিস্থিতির দোয়াগুলো সংশ্লিষ্ট বিভাগে থাকবে।</p>
-        <div class="meta"><span class="badge soon">শীঘ্রই আসছে</span></div>
-      </a>
-
-    </main>
-    <p class="empty" id="empty">মিল আছে এমন কোনো বিষয় পাওয়া যায়নি।</p>
-  </div>
-
-  <footer id="dua-footer"></footer>
-  <script src="../js/dua-footer.js"></script>
-
-  <script>
-    // Prevent navigation on cards that aren't ready yet
-    document.querySelectorAll(".card.disabled").forEach(function (c) {
-      c.addEventListener("click", function (e) { e.preventDefault(); });
-      c.setAttribute("aria-disabled", "true");
-    });
-
-    // Simple search filter
-    var q = document.getElementById("q");
-    var cards = document.querySelectorAll("#list .card");
-    var empty = document.getElementById("empty");
-    q.addEventListener("input", function () {
-      var term = q.value.trim().toLowerCase();
-      var shown = 0;
-      cards.forEach(function (c) {
-        var match = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
-        c.style.display = match ? "" : "none";
-        if (match) shown++;
-      });
-      empty.style.display = shown ? "none" : "block";
-    });
-  </script>
+  <p>এই পাতাটি নতুন ঠিকানায় সরানো হয়েছে: <a href="../amal/">arif2009.github.io/amal</a></p>
 </body>
-
 </html>
