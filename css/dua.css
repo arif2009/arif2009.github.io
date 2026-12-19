@@ -718,7 +718,6 @@ footer { padding-bottom: 84px; }   /* keep the footer clear of the button */
 .more-topics a:hover { box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* Numbered "how to" steps inside a card (istighfar page) */
-.tawba-conditions h3 { margin: 0 0 8px; font-size: 18px; }
 .tawba-conditions .numbering-note { margin-bottom: 16px; }
 
 .counter-new-sitting {
