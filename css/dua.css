@@ -477,7 +477,7 @@ a.source::before { content: " · "; }
 }
 .counter-reset[hidden] { display: none; }
 
-.morning-evening-page .variant h4 { margin: 0; font-size: 1rem; }
+.zikr .variant h4 { margin: 0; font-size: 1rem; }
 
 .counter-row {
   display: flex;
