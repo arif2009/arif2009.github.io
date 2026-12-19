@@ -732,14 +732,6 @@ footer { padding-bottom: 84px; }   /* keep the footer clear of the button */
   border-radius: 0 0 14px 14px;
 }
 
-.counter-new-sitting {
-  width: auto;
-  min-height: 44px;
-  padding: 0 10px;
-  font: inherit;
-  font-size: 14px;
-}
-
 @media (max-width: 600px) {
   .istighfar-page .zikr-foot {
     flex-wrap: wrap;
