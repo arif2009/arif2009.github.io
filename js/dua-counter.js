@@ -1,8 +1,9 @@
 /*
  * Tap counter for zikr cards, shared by the amal/ pages.
  * Usage: <script src="../js/dua-counter.js" data-key="zikir-counts"></script>
- * Every .zikr card that has a <button class="counter"> gets counting;
- * cards without one are skipped. data-target on the button sets the goal.
+ * Buttons use their card's ID by default. Give buttons their own IDs when
+ * a card needs multiple counts or the button is outside a card; a counter
+ * with no ID to save under is skipped. data-period labels a morning/evening count.
  * Counts are kept per local day in localStorage (under data-key) and
  * start again from zero after midnight, even if the page stays open.
  */
@@ -46,27 +47,26 @@
     }, midnight - Date.now());
   }
 
-  document.querySelectorAll(".zikr").forEach(function (card) {
-    var btn = card.querySelector(".counter");
-    if (!btn) return;
-    var id = card.id;
+  document.querySelectorAll(".zikr .counter, .period-counters .counter").forEach(function (btn) {
+    var card = btn.closest(".zikr");
+    var id = btn.id || (card && card.id);
+    if (!id) return;
     var target = parseInt(btn.getAttribute("data-target") || "0", 10);
+    var period = btn.getAttribute("data-period");
+    var periodPrefix = period ? period + " · " : "";
 
     var reset = document.createElement("button");
     reset.type = "button";
     reset.className = "counter-reset";
-    reset.setAttribute("aria-label", "গণনা শূন্য করুন");
+    reset.setAttribute("aria-label", periodPrefix + "গণনা শূন্য করুন");
     reset.textContent = "↺";
     btn.parentNode.insertBefore(reset, btn);
 
     function render() {
       var c = store.counts[id] || 0;
-      btn.textContent = target
-        ? "গুনুন · " + bn(c) + " / " + bn(target)
-        : "গুনুন · " + bn(c);
-      btn.setAttribute("aria-label", target
-        ? "গণনা " + bn(c) + ", লক্ষ্য " + bn(target)
-        : "গণনা " + bn(c));
+      var label = period || "গুনুন";
+      btn.textContent = label + " · " + (target ? bn(c) + " / " + bn(target) : bn(c));
+      btn.setAttribute("aria-label", periodPrefix + "গণনা " + bn(c) + (target ? ", লক্ষ্য " + bn(target) : ""));
       btn.classList.toggle("done", target > 0 && c >= target);
       reset.hidden = c === 0;
     }

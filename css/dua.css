@@ -481,6 +481,25 @@ a.source::before { content: " · "; }
 }
 .counter-reset[hidden] { display: none; }
 
+.morning-evening-page .variant h4 { margin: 0; font-size: 1rem; }
+
+.period-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.period-counters > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.zikr .counter-hint {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
 /* Etiquette */
 .adab ul {
   margin: 0;
