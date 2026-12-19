@@ -6,6 +6,8 @@
  * .counter-row); a counter with no ID to save under is skipped.
  * Counts are kept per local day in localStorage (under data-key) and
  * start again from zero after midnight, even if the page stays open.
+ * Pages with counters also get a "গোনার শব্দ" switch under the header for an
+ * optional tick on each tap. It is off by default and remembered on the device.
  */
 (function () {
   var script = document.currentScript;
@@ -47,6 +49,67 @@
     }, midnight - Date.now());
   }
 
+  // Tick sound: a short burst of filtered noise, a soft click like a hand
+  // counter rather than a musical note. Made in code, so nothing to download.
+  var SOUND_KEY = "amal-counter-sound";   // shared by all pages
+  var soundOn = false;
+  try { soundOn = localStorage.getItem(SOUND_KEY) === "on"; } catch (e) { }
+  var audio = null, noise = null;
+
+  function playClick(at, freq) {
+    var src = audio.createBufferSource();
+    var band = audio.createBiquadFilter();
+    var gain = audio.createGain();
+    src.buffer = noise;
+    band.type = "bandpass";
+    band.frequency.value = freq;
+    gain.gain.value = 0.6;
+    src.connect(band);
+    band.connect(gain);
+    gain.connect(audio.destination);
+    src.start(at);
+  }
+
+  // One click per tap; two (tick-tock) when the target is reached.
+  function playTick(done) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audio) {
+        audio = new AC();
+        var len = Math.round(audio.sampleRate * 0.025);
+        noise = audio.createBuffer(1, len, audio.sampleRate);
+        var data = noise.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+      }
+      if (audio.state === "suspended") audio.resume();
+      playClick(audio.currentTime, 2000);
+      if (done) playClick(audio.currentTime + 0.09, 1400);
+    } catch (e) { }
+  }
+
+  function addSoundSwitch() {
+    var hero = document.querySelector(".hero");
+    if (!hero || !renderers.length) return;
+    var sw = document.createElement("button");
+    sw.type = "button";
+    sw.className = "sound-switch";
+    sw.setAttribute("role", "switch");
+    sw.innerHTML = '<span>গোনার শব্দ</span><span class="track" aria-hidden="true"></span>';
+    function show() { sw.setAttribute("aria-checked", soundOn ? "true" : "false"); }
+    sw.addEventListener("click", function () {
+      soundOn = !soundOn;
+      try {
+        if (soundOn) localStorage.setItem(SOUND_KEY, "on");
+        else localStorage.removeItem(SOUND_KEY);
+      } catch (e) { }
+      show();
+      if (soundOn) playTick(false);   // a sample; this tap also unlocks audio on iPhone
+    });
+    show();
+    hero.appendChild(sw);
+  }
+
   document.querySelectorAll(".zikr .counter, .counter-row .counter").forEach(function (btn) {
     var card = btn.closest(".zikr");
     var id = btn.id || (card && card.id);
@@ -75,6 +138,7 @@
       save();
       render();
       if (navigator.vibrate) navigator.vibrate(target && c === target ? [40, 60, 40] : 12);
+      if (soundOn) playTick(target > 0 && c === target);
     });
     reset.addEventListener("click", function () {
       refreshDay();
@@ -86,5 +150,6 @@
     renderers.push(render);
     render();
   });
+  addSoundSwitch();
   scheduleDayChange();
 })();
