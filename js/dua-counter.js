@@ -17,15 +17,15 @@
     var now = new Date();
     return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
   }
-  function loadDay(date) {
+  function loadDay(date, key) {
     try {
-      var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      var saved = JSON.parse(localStorage.getItem(key) || "null");
       if (saved && saved.date === date && saved.counts) return saved;
     } catch (e) { }
     return { date: date, counts: {} };
   }
 
-  var store = loadDay(localDateKey());
+  var store = loadDay(localDateKey(), KEY);
   var sittingCounts = {};
   var dailyRenderers = [];
 
@@ -34,7 +34,7 @@
   function refreshDay() {
     var today = localDateKey();
     if (store.date === today) return;
-    store = loadDay(today);
+    store = loadDay(today, KEY);
     dailyRenderers.forEach(function (render) { render(); });
   }
 
@@ -53,11 +53,19 @@
     var id = card.id;
     var target = parseInt(btn.getAttribute("data-target") || "0", 10);
     var perSitting = btn.getAttribute("data-counter-scope") === "sitting";
+    var previousKey = btn.getAttribute("data-previous-counter-key");
 
     function counts() {
       return perSitting ? sittingCounts : store.counts;
     }
 
+    function currentCount() {
+      var count = counts()[id];
+      if (count === undefined && previousKey) {
+        return loadDay(store.date, previousKey).counts[id] || 0;
+      }
+      return count || 0;
+    }
     var reset = document.createElement("button");
     reset.type = "button";
     reset.className = "counter-reset";
@@ -71,7 +79,7 @@
     btn.parentNode.insertBefore(reset, btn);
 
     function render() {
-      var c = counts()[id] || 0;
+      var c = currentCount();
       btn.textContent = target
         ? "গুনুন · " + bn(c) + " / " + bn(target)
         : "গুনুন · " + bn(c);
@@ -84,7 +92,7 @@
 
     btn.addEventListener("click", function () {
       refreshDay();
-      var c = (counts()[id] || 0) + 1;
+      var c = currentCount() + 1;
       counts()[id] = c;
       if (!perSitting) save();
       render();
@@ -92,7 +100,12 @@
     });
     reset.addEventListener("click", function () {
       refreshDay();
-      delete counts()[id];
+      if (previousKey) {
+        // Keep the reset so the previous page's saved count does not reappear.
+        counts()[id] = 0;
+      } else {
+        delete counts()[id];
+      }
       if (!perSitting) save();
       btn.focus();
       render();
