@@ -494,10 +494,11 @@ a.source::before { content: " · "; }
   align-items: center;
   gap: 6px;
 }
-.zikr .counter-hint {
-  margin: 12px 0 0;
-  font-size: 13.5px;
-  color: var(--muted);
+.surah-counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
 }
 
 /* Etiquette */
