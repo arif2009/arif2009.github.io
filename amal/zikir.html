@@ -281,65 +281,7 @@
   <footer id="dua-footer"></footer>
   <script src="../js/dua-footer.js"></script>
 
-  <script>
-    (function () {
-      var BN = "০১২৩৪৫৬৭৮৯";
-      function bn(n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); }
-
-      // Counts are kept per day on this device only
-      function localDateKey() {
-        var now = new Date();
-        return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
-      }
-      var today = localDateKey();
-      var KEY = "zikir-counts";
-      var store = { date: today, counts: {} };
-      try {
-        var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (saved && saved.date === today && saved.counts) store = saved;
-      } catch (e) { }
-      function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } }
-
-      document.querySelectorAll(".zikr").forEach(function (card) {
-        var id = card.id;
-        var btn = card.querySelector(".counter");
-        var target = parseInt(btn.getAttribute("data-target") || "0", 10);
-
-        var reset = document.createElement("button");
-        reset.type = "button";
-        reset.className = "counter-reset";
-        reset.setAttribute("aria-label", "গণনা শূন্য করুন");
-        reset.textContent = "↺";
-        btn.parentNode.insertBefore(reset, btn);
-
-        function render() {
-          var c = store.counts[id] || 0;
-          btn.textContent = target
-            ? "গুনুন · " + bn(c) + " / " + bn(target)
-            : "গুনুন · " + bn(c);
-          btn.setAttribute("aria-label", target
-            ? "গণনা " + bn(c) + ", লক্ষ্য " + bn(target)
-            : "গণনা " + bn(c));
-          btn.classList.toggle("done", target > 0 && c >= target);
-          reset.hidden = c === 0;
-        }
-
-        btn.addEventListener("click", function () {
-          var c = (store.counts[id] || 0) + 1;
-          store.counts[id] = c;
-          save();
-          render();
-          if (navigator.vibrate) navigator.vibrate(target && c === target ? [40, 60, 40] : 12);
-        });
-        reset.addEventListener("click", function () {
-          delete store.counts[id];
-          save();
-          render();
-        });
-        render();
-      });
-    })();
-  </script>
+  <script src="../js/dua-counter.js" data-key="zikir-counts"></script>
 </body>
 
 </html>

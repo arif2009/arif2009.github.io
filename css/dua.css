@@ -716,3 +716,57 @@ footer { padding-bottom: 84px; }   /* keep the footer clear of the button */
   font-weight: 600;
 }
 .more-topics a:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Numbered "how to" steps inside a card (istighfar page) */
+.tawba-conditions h3 { margin: 0 0 8px; font-size: 18px; }
+.tawba-conditions .numbering-note { margin-bottom: 16px; }
+
+.counter-new-sitting {
+  width: auto;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .istighfar-page .zikr-foot {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .istighfar-page .zikr-foot .ref { flex: 1 0 100%; }
+}
+
+.how-to {
+  list-style: none;
+  counter-reset: step;
+  margin: 14px 0 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+.how-to li {
+  counter-increment: step;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.how-to li:last-child { margin-bottom: 0; }
+.how-to li::before {
+  content: counter(step, bengali);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding-top: 2px; /* Bangla digits sit high */
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.zikr .how-to + .fazilat { margin-top: 4px; }
