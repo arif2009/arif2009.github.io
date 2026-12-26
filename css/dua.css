@@ -587,6 +587,15 @@ a.card:not(.disabled):hover .badge.go::after { transform: translateX(3px); }
   background: var(--bg);
 }
 .zikr .variant .arabic { margin: 8px 0; padding: 4px 0; border: 0; }
+.zikr .arabic.recitation-opening {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--gold-text);
+  font-size: clamp(21px, 5vw, 24px);
+  text-align: center;
+}
+.zikr .recitation-opening + .arabic { margin-top: 4px; }
 .zikr .variant .fazilat { margin-bottom: 6px; }
 .variant-tag {
   display: inline-block;
